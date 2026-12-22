@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0908">
+<title>VOLTA — Light, precisely.</title>
+<meta name="description" content="VOLTA One. A machined task lamp you can turn, tilt and finish in real time. Demo storefront.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#buy">Skip to shop</a>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="VOLTA home">VOLTA<i class="brand__mark" aria-hidden="true"></i></a>
+  <nav class="hdr__nav" aria-label="Sections">
+    <a href="#configure">Configure</a>
+    <a href="#room">Rooms</a>
+    <a href="#specs">Specs</a>
+    <a href="#buy">Shop</a>
+  </nav>
+  <button class="bagbtn" id="bagBtn" aria-haspopup="dialog" aria-controls="drawer">
+    <span>Bag</span><span class="bagbtn__n" id="bagCount" aria-live="polite">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ============ 3D STAGE ============ -->
+  <section class="stage" id="stage">
+    <div class="stage__pin">
+      <canvas id="gl" class="gl" aria-label="Interactive 3D model of the VOLTA One lamp. Drag to rotate." role="img"></canvas>
+      <div class="gl-fallback" id="glFallback" hidden>
+        <img src="assets/fallback.jpg" alt="The VOLTA One task lamp in ink black, lit.">
+        <p>This browser can’t render the live 3D model. The rest of the page works as normal.</p>
+      </div>
+      <div class="stage__vignette" aria-hidden="true"></div>
+
+      <div class="acts">
+        <article class="act is-on" data-act="1">
+          <p class="eyebrow"><span class="dot"></span>VOLTA One — task light</p>
+          <h1 class="display">Light,<br>precisely.</h1>
+          <p class="lede">A single machined arm, a shade that stays exactly where you leave it, and a beam you can aim with one finger.</p>
+          <div class="meta">
+            <span>CRI 97</span><span>2700–4000 K</span><span>Anodised aluminium</span>
+          </div>
+        </article>
+
+        <article class="act" data-act="2">
+          <p class="eyebrow"><span class="dot"></span>The build</p>
+          <h2 class="display display--sm">Machined,<br>not moulded.</h2>
+          <p class="lede">Aerospace aluminium, bead-blasted at 240 grit and anodised by hand. The counterweight is 1.2&nbsp;kg of solid steel, so the arm never drifts on its own.</p>
+          <div class="meta"><span>12 parts</span><span>0 screws visible</span><span>Made in batches of 40</span></div>
+        </article>
+
+        <article class="act" data-act="3">
+          <p class="eyebrow"><span class="dot"></span>In the hand</p>
+          <h2 class="display display--sm">Turn it.<br>Tilt it.<br>Light it.</h2>
+          <p class="lede">Drag the lamp to spin it. Change the finish below and the metal changes with you — reflections, roughness and all.</p>
+        </article>
+      </div>
+
+      <div class="rail" aria-hidden="true">
+        <span class="rail__line"><i id="railFill"></i></span>
+        <span class="rail__n">01 / 03</span>
+      </div>
+
+      <!-- docked configurator -->
+      <div class="dock" id="dock">
+        <div class="dock__grp">
+          <span class="dock__lbl">Finish</span>
+          <div class="sw" id="swatches" role="radiogroup" aria-label="Finish"></div>
+        </div>
+        <div class="dock__sep" aria-hidden="true"></div>
+        <div class="dock__grp dock__grp--light">
+          <span class="dock__lbl">Light</span>
+          <button class="toggle" id="lightToggle" role="switch" aria-checked="true" aria-label="Lamp light">
+            <span class="toggle__track"><i class="toggle__knob"></i></span>
+            <span class="toggle__txt" id="lightTxt">On</span>
+          </button>
+        </div>
+        <div class="dock__sep" aria-hidden="true"></div>
+        <div class="dock__grp dock__grp--tilt">
+          <label class="dock__lbl" for="tilt">Shade angle <em id="tiltVal">52°</em></label>
+          <input class="rng" type="range" id="tilt" min="0" max="100" value="52" aria-label="Shade angle">
+        </div>
+        <div class="dock__hint" id="dragHint"><span class="dragicon" aria-hidden="true">↔</span>Drag to rotate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPECS ============ -->
+  <section class="sec specs" id="specs">
+    <div class="wrap">
+      <header class="sec__hd">
+        <p class="eyebrow"><span class="dot"></span>02 — Specification</p>
+        <h2 class="h2">Everything you can<br>measure, measured.</h2>
+      </header>
+
+      <div class="specs__grid">
+        <figure class="specs__fig">
+          <img src="assets/detail-shade.jpg" alt="Detail of the VOLTA One shade and bezel." loading="lazy">
+          <figcaption>Shade and bezel, 42&nbsp;mm aperture</figcaption>
+        </figure>
+
+        <dl class="specs__list">
+          <div><dt>Dimensions</dt><dd>H 480 × W 190 × D 210 mm</dd></div>
+          <div><dt>Reach</dt><dd>640 mm from base to aperture</dd></div>
+          <div><dt>Weight</dt><dd>2.4 kg (1.2 kg counterweight)</dd></div>
+          <div><dt>Body</dt><dd>6061 aluminium, anodised</dd></div>
+          <div><dt>Light source</dt><dd>18 W LED array, CRI 97</dd></div>
+          <div><dt>Colour temperature</dt><dd>2700 K – 4000 K, stepless</dd></div>
+          <div><dt>Output</dt><dd>780 lm at 4000 K</dd></div>
+          <div><dt>Dimming</dt><dd>1–100%, no flicker</dd></div>
+          <div><dt>Cable</dt><dd>2.4 m, braided, fabric sheath</dd></div>
+          <div><dt>Rating</dt><dd>IP20, indoor use</dd></div>
+          <div><dt>Warranty</dt><dd>5 years, parts and labour</dd></div>
+          <div><dt>Lead time</dt><dd>Ships in 3–5 working days</dd></div>
+        </dl>
+      </div>
+
+      <div class="specs__notes">
+        <div><h3>One continuous arm</h3><p>The arm is a single extrusion, bent once and stress-relieved. No joint mid-span, so it holds its line for years rather than months.</p></div>
+        <div><h3>A spring you can’t see</h3><p>The tension spring lives inside the column. Set it once with the supplied key and the arm holds any position from 40° to 82°.</p></div>
+        <div><h3>Light that behaves</h3><p>A 42 mm aperture with a 12 mm recess keeps the source out of your eye line. The beam is 36° at half-peak — a pool of light, not a flood.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <!-- ============ in the room ============ -->
+  <section class="sec room" id="room">
+    <div class="wrap sec__hd">
+      <p class="eyebrow"><span class="dot"></span>In the room</p>
+      <h2 class="display display--sm">It only exists<br>once it is lit.</h2>
+      <p class="room__lede">Desks at one in the morning, a chair by a window, a shelf that needed a small light. Photographs of rooms, not renders of one.</p>
+    </div>
+
+    <div class="para" id="para">
+      <div class="para__stack">
+        <figure class="para__it" data-depth="0.04"><img src="assets/img/p1.jpg" alt="A bedside lamp lighting a book and a cup of tea" loading="lazy" decoding="async"></figure>
+        <figure class="para__it" data-depth="0.07"><img src="assets/img/p2.jpg" alt="A woman reading a book by a bright window" loading="lazy" decoding="async"></figure>
+        <figure class="para__it" data-depth="0.10"><img src="assets/img/p3.jpg" alt="Warm light coming through a window at dusk" loading="lazy" decoding="async"></figure>
+      </div>
+      <p class="para__note">Three rooms, three distances. The frames drift at different speeds because that is how depth works.</p>
+    </div>
+
+    <div class="marq" id="marq" aria-label="Rooms lit by VOLTA One">
+      <div class="marq__track" id="marqTrack">
+        <figure class="marq__it"><img src="assets/img/r1.jpg" alt="A dark restaurant interior with warm pendant lamps" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r2.jpg" alt="A wooden desk with a monitor and a small lamp" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r3.jpg" alt="A person working at a desk, lit by one lamp" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r4.jpg" alt="An armchair beside a table lamp with a fabric shade" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r5.jpg" alt="A bookshelf with a lamp tucked between the shelves" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r6.jpg" alt="A bedroom lit by a bedside lamp" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r7.jpg" alt="Two black clamp lamps against a pale wall" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r8.jpg" alt="A reading nook of bookshelves by a window" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r1.jpg" alt="A dark restaurant interior with warm pendant lamps" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r2.jpg" alt="A wooden desk with a monitor and a small lamp" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r3.jpg" alt="A person working at a desk, lit by one lamp" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r4.jpg" alt="An armchair beside a table lamp with a fabric shade" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r5.jpg" alt="A bookshelf with a lamp tucked between the shelves" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r6.jpg" alt="A bedroom lit by a bedside lamp" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r7.jpg" alt="Two black clamp lamps against a pale wall" loading="lazy" decoding="async"></figure>
+        <figure class="marq__it"><img src="assets/img/r8.jpg" alt="A reading nook of bookshelves by a window" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ every side ============ -->
+  <section class="sides" id="sides">
+    <div class="sides__pin">
+      <div class="sides__stage">
+        <img class="sides__frame is-on" src="assets/angles/angle-1.jpg" alt="VOLTA One from angle 1 of 8" width="820" height="820" decoding="async">
+        <img class="sides__frame" src="assets/angles/angle-2.jpg" alt="VOLTA One from angle 2 of 8" width="820" height="820" decoding="async">
+        <img class="sides__frame" src="assets/angles/angle-3.jpg" alt="VOLTA One from angle 3 of 8" width="820" height="820" decoding="async">
+        <img class="sides__frame" src="assets/angles/angle-4.jpg" alt="VOLTA One from angle 4 of 8" width="820" height="820" decoding="async">
+        <img class="sides__frame" src="assets/angles/angle-5.jpg" alt="VOLTA One from angle 5 of 8" width="820" height="820" decoding="async">
+        <img class="sides__frame" src="assets/angles/angle-6.jpg" alt="VOLTA One from angle 6 of 8" width="820" height="820" decoding="async">
+        <img class="sides__frame" src="assets/angles/angle-7.jpg" alt="VOLTA One from angle 7 of 8" width="820" height="820" decoding="async">
+        <img class="sides__frame" src="assets/angles/angle-8.jpg" alt="VOLTA One from angle 8 of 8" width="820" height="820" decoding="async">
+      </div>
+      <div class="sides__copy">
+        <p class="eyebrow"><span class="dot"></span>Every side</p>
+        <h2 class="display display--sm">Turn it<br>with the page.</h2>
+        <p class="sides__lede">Eight frames of the same lamp, one full turn. Scroll and the shot moves; the shade, the arm and the beam all change what they are doing. These are frames off the same model above, not a second build.</p>
+        <div class="sides__meta"><span id="sidesIdx">01</span> / 08 <em id="sidesDeg">0°</em></div>
+        <div class="sides__rail"><i id="sidesFill"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec shop" id="buy">
+    <div class="wrap">
+      <header class="sec__hd sec__hd--row">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>03 — The range</p>
+          <h2 class="h2">Three lamps.<br>One obsession.</h2>
+        </div>
+        <p class="sec__aside">Every lamp is built to order and finished by hand. Prices include VAT; shipping is calculated in the bag.</p>
+      </header>
+
+      <div class="cards" id="cards"></div>
+
+      <div class="bundle">
+        <div class="bundle__copy">
+          <p class="eyebrow"><span class="dot"></span>The desk set</p>
+          <h3 class="h3">One lamp, one spare finish bezel, one cloth.</h3>
+          <p class="lede">The bezel unscrews by hand — swap from ink to brass in about a minute, without tools.</p>
+        </div>
+        <div class="bundle__buy">
+          <div class="price">$290 <em>$320 if bought apart</em></div>
+          <button class="btn btn--solid" data-add="set">Add the desk set</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <span class="brand brand--foot">VOLTA<i class="brand__mark" aria-hidden="true"></i></span>
+        <p>Machined task lighting, made in small batches.</p>
+      </div>
+      <div class="foot__cols">
+        <div><h4>Shop</h4><a href="#buy">The range</a><a href="#configure">Configure</a><a href="#specs">Specification</a></div>
+        <div><h4>Support</h4><a href="#specs">Warranty</a><a href="#specs">Shipping</a><a href="#specs">Returns</a></div>
+        <div><h4>Studio</h4><a href="#top">About</a><a href="#top">Materials</a><a href="#top">Journal</a></div>
+      </div>
+    </div>
+    <div class="wrap foot__legal">
+      <p>© 2026 VOLTA Studio. This is a working demo storefront built as a portfolio piece — no payments are taken and no orders are shipped.</p>
+      <p class="foot__note">3D rendered live in your browser · No cookies, no trackers</p>
+    </div>
+  </footer>
+
+</main>
+
+<!-- ============ BAG / CHECKOUT ============ -->
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer__bar">
+    <span class="drawer__title" id="drawerTitle">Bag</span>
+    <button class="xbtn" id="drawerClose" aria-label="Close bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+
+  <!-- bag view -->
+  <div class="drawer__view" id="viewBag">
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot" id="cartFoot"></div>
+  </div>
+
+  <!-- checkout view -->
+  <div class="drawer__view" id="viewCheckout" hidden>
+    <form class="co" id="coForm" novalidate>
+      <div class="co__steps" aria-hidden="true"><i class="on"></i><i></i></div>
+      <fieldset class="co__set" data-step="1">
+        <legend>Where should it go?</legend>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required><span class="err"></span></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
+        <div class="field"><label for="f-addr">Address</label><input id="f-addr" name="address" autocomplete="street-address" required><span class="err"></span></div>
+        <div class="field-row">
+          <div class="field"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2" required><span class="err"></span></div>
+          <div class="field"><label for="f-zip">Postcode</label><input id="f-zip" name="zip" autocomplete="postal-code" required><span class="err"></span></div>
+        </div>
+        <div class="field"><label for="f-country">Country</label>
+          <select id="f-country" name="country" required>
+            <option value="">Select…</option>
+            <option>United Kingdom</option><option>Ireland</option><option>France</option><option>Germany</option>
+            <option>Netherlands</option><option>Spain</option><option>Italy</option><option>Denmark</option>
+            <option>Sweden</option><option>Norway</option><option>United States</option><option>Canada</option>
+            <option>United Arab Emirates</option><option>Egypt</option><option>Japan</option><option>Australia</option>
+          </select><span class="err"></span>
+        </div>
+      </fieldset>
+      <div class="co__summary" id="coSummary"></div>
+      <p class="fine">Demo checkout. No card is requested and no money changes hands — pressing the button just shows you the order flow.</p>
+      <div class="co__actions">
+        <button type="button" class="btn btn--ghost" id="coBack">Back to bag</button>
+        <button type="submit" class="btn btn--solid" id="coPlace">Place demo order</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- done view -->
+  <div class="drawer__view" id="viewDone" hidden>
+    <div class="done">
+      <div class="done__tick" aria-hidden="true">
+        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-16"/></svg>
+      </div>
+      <h3>Order <span id="orderNo">—</span> placed</h3>
+      <p class="lede">That’s the whole flow. In a live shop this is where the confirmation email would land and the workshop would pick the finish.</p>
+      <p class="fine" id="doneSummary"></p>
+      <button class="btn btn--solid" id="doneClose">Back to the lamp</button>
+    </div>
+  </div>
+</aside>
+
+<script src="js/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/images.js"></script>
+</body>
+</html>
